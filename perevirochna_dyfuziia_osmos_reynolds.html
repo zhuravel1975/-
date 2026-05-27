@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Перевірочна робота: дифузія, броунівський рух, осмос, число Рейнольдса</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 950px;
+      margin: 30px auto;
+      padding: 20px;
+      line-height: 1.55;
+      background: #f7f7f7;
+      color: #222;
+    }
+    h1, h2 {
+      color: #1f4e79;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin: 18px 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .question {
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #ddd;
+    }
+    label {
+      display: block;
+      margin: 6px 0;
+    }
+    input[type="text"] {
+      width: 95%;
+      padding: 8px;
+      margin-top: 6px;
+      border: 1px solid #aaa;
+      border-radius: 6px;
+    }
+    button {
+      background: #1f4e79;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 8px 8px 8px 0;
+    }
+    button:hover {
+      background: #173b5c;
+    }
+    .result {
+      font-weight: bold;
+      font-size: 20px;
+      margin-top: 15px;
+    }
+    .correct {
+      color: #1b7f3a;
+    }
+    .wrong {
+      color: #b00020;
+    }
+    .small {
+      color: #555;
+      font-size: 14px;
+    }
+    .formula {
+      background: #eef5fb;
+      padding: 10px;
+      border-radius: 8px;
+      font-family: "Times New Roman", serif;
+      font-size: 18px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Перевірочна робота</h1>
+  <h2>Тема: дифузія, броунівський рух, осмос, число Рейнольдса</h2>
+
+  <div class="card">
+    <p><b>Інструкція:</b> оберіть правильні відповіді або впишіть коротку відповідь. Наприкінці натисніть кнопку <b>«Перевірити»</b>. Після цього можна натиснути <b>«Надіслати результати вчителю»</b>.</p>
+    <label>Ім’я учня:
+      <input type="text" id="studentName" placeholder="Введіть ім’я">
+    </label>
+  </div>
+
+  <form id="quizForm" class="card">
+
+    <div class="question">
+      <p><b>1. Що таке дифузія?</b></p>
+      <label><input type="radio" name="q1" value="a"> Рух тіла по колу</label>
+      <label><input type="radio" name="q1" value="b"> Поширення частинок з області більшої концентрації в область меншої концентрації</label>
+      <label><input type="radio" name="q1" value="c"> Збільшення температури речовини</label>
+    </div>
+
+    <div class="question">
+      <p><b>2. Що є причиною дифузії?</b></p>
+      <label><input type="radio" name="q2" value="a"> Хаотичний рух частинок</label>
+      <label><input type="radio" name="q2" value="b"> Тільки дія сили тяжіння</label>
+      <label><input type="radio" name="q2" value="c"> Тільки зовнішній тиск</label>
+    </div>
+
+    <div class="question">
+      <p><b>3. Броунівський рух — це...</b></p>
+      <label><input type="radio" name="q3" value="a"> впорядкований рух усіх частинок в одному напрямку</label>
+      <label><input type="radio" name="q3" value="b"> хаотичний рух маленьких частинок у рідині або газі</label>
+      <label><input type="radio" name="q3" value="c"> рух рідини тільки через мембрану</label>
+    </div>
+
+    <div class="question">
+      <p><b>4. Чим дифузія відрізняється від броунівського руху?</b></p>
+      <label><input type="radio" name="q4" value="a"> Дифузія — це результат руху багатьох частинок, а броунівський рух описує випадковий рух окремої частинки</label>
+      <label><input type="radio" name="q4" value="b"> Це абсолютно однакові явища</label>
+      <label><input type="radio" name="q4" value="c"> Броунівський рух буває тільки у твердих тілах</label>
+    </div>
+
+    <div class="question">
+      <p><b>5. Формула середнього зміщення частинок при дифузії:</b></p>
+      <label><input type="radio" name="q5" value="a"> d = 2Dt</label>
+      <label><input type="radio" name="q5" value="b"> d = √(2Dt)</label>
+      <label><input type="radio" name="q5" value="c"> d = D/t</label>
+    </div>
+
+    <div class="question">
+      <p><b>6. Що показує коефіцієнт дифузії D?</b></p>
+      <label><input type="radio" name="q6" value="a"> Наскільки швидко частинки поширюються в середовищі</label>
+      <label><input type="radio" name="q6" value="b"> Масу всього розчину</label>
+      <label><input type="radio" name="q6" value="c"> Температуру кипіння речовини</label>
+    </div>
+
+    <div class="question">
+      <p><b>7. Закон Фіка записують так:</b></p>
+      <label><input type="radio" name="q7" value="a"> jD = -D · dC/dx</label>
+      <label><input type="radio" name="q7" value="b"> F = ma</label>
+      <label><input type="radio" name="q7" value="c"> p = mv</label>
+    </div>
+
+    <div class="question">
+      <p><b>8. Мінус у законі Фіка означає, що...</b></p>
+      <label><input type="radio" name="q8" value="a"> речовина рухається від меншої концентрації до більшої</label>
+      <label><input type="radio" name="q8" value="b"> речовина рухається від більшої концентрації до меншої</label>
+      <label><input type="radio" name="q8" value="c"> речовина не рухається</label>
+    </div>
+
+    <div class="question">
+      <p><b>9. Осмос — це...</b></p>
+      <label><input type="radio" name="q9" value="a"> дифузія розчинника через напівпроникну мембрану</label>
+      <label><input type="radio" name="q9" value="b"> рух твердого тіла в рідині</label>
+      <label><input type="radio" name="q9" value="c"> перетворення газу на рідину</label>
+    </div>
+
+    <div class="question">
+      <p><b>10. Напівпроникна мембрана...</b></p>
+      <label><input type="radio" name="q10" value="a"> пропускає всі частинки без винятку</label>
+      <label><input type="radio" name="q10" value="b"> не пропускає нічого</label>
+      <label><input type="radio" name="q10" value="c"> пропускає одні частинки, наприклад воду, але не пропускає інші</label>
+    </div>
+
+    <div class="question">
+      <p><b>11. Осмотичний тиск — це...</b></p>
+      <label><input type="radio" name="q11" value="a"> тиск, який треба прикласти, щоб зупинити осмос</label>
+      <label><input type="radio" name="q11" value="b"> швидкість руху частинки</label>
+      <label><input type="radio" name="q11" value="c"> густина рідини</label>
+    </div>
+
+    <div class="question">
+      <p><b>12. Що показує число Рейнольдса?</b></p>
+      <label><input type="radio" name="q12" value="a"> Співвідношення між інерційними силами та силами в’язкості</label>
+      <label><input type="radio" name="q12" value="b"> Тільки температуру рідини</label>
+      <label><input type="radio" name="q12" value="c"> Тільки масу тіла</label>
+    </div>
+
+    <div class="question">
+      <p><b>13. Якщо число Рейнольдса мале, то переважає...</b></p>
+      <label><input type="radio" name="q13" value="a"> вплив в’язкості</label>
+      <label><input type="radio" name="q13" value="b"> тільки сила тяжіння</label>
+      <label><input type="radio" name="q13" value="c"> тільки електричний заряд</label>
+    </div>
+
+    <div class="question">
+      <p><b>14. Якщо число Рейнольдса велике, потік частіше стає...</b></p>
+      <label><input type="radio" name="q14" value="a"> турбулентним</label>
+      <label><input type="radio" name="q14" value="b"> абсолютно нерухомим</label>
+      <label><input type="radio" name="q14" value="c"> твердим</label>
+    </div>
+
+    <div class="question">
+      <p><b>15. Чому цукор у каві без перемішування розчиняється дуже довго?</b></p>
+      <label><input type="radio" name="q15" value="a"> Бо дифузія сама по собі є повільним процесом</label>
+      <label><input type="radio" name="q15" value="b"> Бо цукор не може розчинятися у воді</label>
+      <label><input type="radio" name="q15" value="c"> Бо кава не має молекул</label>
+    </div>
+
+  </form>
+
+  <div class="card">
+    <button onclick="checkQuiz()">Перевірити</button>
+    <button onclick="sendEmail()">Надіслати результати вчителю</button>
+    <button onclick="resetQuiz()">Очистити відповіді</button>
+    <div id="result" class="result"></div>
+    <div id="feedback"></div>
+    <p class="small">Примітка: кнопка надсилання відкриє поштову програму з готовим листом. Учень має натиснути «Send/Надіслати» у своїй пошті.</p>
+  </div>
+
+<script>
+  const answers = {
+    q1: "b", q2: "a", q3: "b", q4: "a", q5: "b",
+    q6: "a", q7: "a", q8: "b", q9: "a", q10: "c",
+    q11: "a", q12: "a", q13: "a", q14: "a", q15: "a"
+  };
+
+  const explanations = {
+    q1: "Дифузія — це поширення частинок від більшої концентрації до меншої.",
+    q2: "Дифузія виникає через хаотичний тепловий рух частинок.",
+    q3: "Броунівський рух — випадковий рух маленьких частинок у рідині або газі.",
+    q4: "Броунівський рух описує окрему частинку, а дифузія — загальне поширення багатьох частинок.",
+    q5: "Правильна формула: d = √(2Dt).",
+    q6: "D показує швидкість поширення частинок у середовищі.",
+    q7: "Закон Фіка: jD = -D · dC/dx.",
+    q8: "Мінус показує рух від більшої концентрації до меншої.",
+    q9: "Осмос — це дифузія розчинника через напівпроникну мембрану.",
+    q10: "Напівпроникна мембрана пропускає лише деякі частинки.",
+    q11: "Осмотичний тиск зупиняє осмос.",
+    q12: "Число Рейнольдса порівнює інерційні сили і сили в’язкості.",
+    q13: "При малому Re важливіша в’язкість.",
+    q14: "При великому Re потік часто стає турбулентним.",
+    q15: "Дифузія без перемішування дуже повільна."
+  };
+
+  let lastScore = null;
+  let lastDetails = "";
+
+  function checkQuiz() {
+    let score = 0;
+    let total = Object.keys(answers).length;
+    let feedback = "";
+    let details = "";
+
+    for (let q in answers) {
+      let selected = document.querySelector(`input[name="${q}"]:checked`);
+      let number = q.replace("q", "");
+      if (selected && selected.value === answers[q]) {
+        score++;
+        feedback += `<p class="correct">Питання ${number}: правильно.</p>`;
+        details += `Питання ${number}: правильно\n`;
+      } else {
+        feedback += `<p class="wrong">Питання ${number}: неправильно. ${explanations[q]}</p>`;
+        details += `Питання ${number}: неправильно. ${explanations[q]}\n`;
+      }
+    }
+
+    lastScore = score;
+    lastDetails = details;
+
+    let percent = Math.round(score / total * 100);
+    document.getElementById("result").innerHTML = `Результат: ${score} з ${total} (${percent}%)`;
+    document.getElementById("feedback").innerHTML = feedback;
+  }
+
+  function sendEmail() {
+    if (lastScore === null) {
+      checkQuiz();
+    }
+
+    let name = document.getElementById("studentName").value.trim();
+    if (name === "") {
+      name = "Учень не вказав ім’я";
+    }
+
+    let total = Object.keys(answers).length;
+    let percent = Math.round(lastScore / total * 100);
+
+    let subject = encodeURIComponent("Результати перевірочної роботи: дифузія та осмос");
+    let body = encodeURIComponent(
+      "Ім’я учня: " + name + "\n" +
+      "Тема: дифузія, броунівський рух, осмос, число Рейнольдса\n" +
+      "Результат: " + lastScore + " з " + total + " (" + percent + "%)\n\n" +
+      "Деталі:\n" + lastDetails
+    );
+
+    window.location.href = `mailto:tzhuravel1975@gmail.com?subject=${subject}&body=${body}`;
+  }
+
+  function resetQuiz() {
+    document.getElementById("quizForm").reset();
+    document.getElementById("studentName").value = "";
+    document.getElementById("result").innerHTML = "";
+    document.getElementById("feedback").innerHTML = "";
+    lastScore = null;
+    lastDetails = "";
+  }
+</script>
+
+</body>
+</html>
